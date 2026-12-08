@@ -1104,7 +1104,7 @@ function start(key){
   LK=key;CFG=LEVELS[key];holes.forEach(resetHole);PL.length=0;PAINT.length=0;Q.length=0;FEED.length=0;COINS.length=0;POPS.length=0;
   SEL=null;SN=0;LEFTN=0;SPAWN=0;NEXT=1.5;MONEY=0;MONEY_SHOW=0;HEARTS=CFG.hearts||0;OVER=0;EVT=null;EVWAS=false;heat=1;tool='pour';PAUSE=false;
   evReset();G='play';hideModal();bgmResume();
-  toast(CFG.free?'自由烤：想怎麼烤就怎麼烤！':'開店囉！'+CFG.label+'模式・目標 '+CFG.target+(CFG.hearts?'':''));
+  toast(CFG.free?'自由烤：想怎麼烤就怎麼烤！':'開店囉！'+(LK==='endless'?'無限模式・撐越久越好':CFG.label+'模式・目標 '+CFG.target));
 }
 function pauseGame(){if(G!=='play'||MODAL)return;PAUSE=true;bgmPause();
   showModal('pause',`<h2>暫停中</h2><div class="sub">鐵板和客人都會等你</div><div class="row2" style="flex-direction:column;align-items:center;gap:12px"><button class="okbtn art" id="mResume">繼續營業</button><div class="pgh"><button class="okbtn ghost" id="mHow">玩法說明</button><button class="okbtn ghost" id="mRestart">重新開始</button><button class="okbtn ghost" id="mMenu">選擇關卡</button></div></div>`);
